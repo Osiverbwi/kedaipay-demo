@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KedaiPay – Platform Kasir POS & Manajemen Multi-Outlet UMKM</title>
+  <meta name="description" content="Kelola kasir POS, QRIS, dapur (KDS), delivery, gudang, purchasing, dan laporan keuangan multi-outlet UMKM dalam satu platform." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #0F766E;
+      --primary-dark: #134E4A;
+      --accent: #A3D977;
+      --bg: #F7F8F4;
+      --card: #FFFFFF;
+      --text: #111827;
+      --muted: #6B7280;
+      --border: #E5E7EB;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 1.25rem; }
+    /* Navbar */
+    .navbar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(255,255,255,0.92); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 70px; gap: 1rem;
+    }
+    .brand { display: flex; align-items: center; gap: 0.65rem; text-decoration: none; color: inherit; }
+    .brand-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 1.2rem; box-shadow: 0 4px 12px rgba(15,118,110,0.25);
+    }
+    .brand-name { font-weight: 800; font-size: 1.25rem; color: var(--primary-dark); letter-spacing: -0.03em; }
+    .brand-name span { color: var(--primary); }
+    .nav-links { display: flex; gap: 1.5rem; align-items: center; }
+    .nav-links a {
+      text-decoration: none; color: #374151; font-weight: 600; font-size: 0.9rem;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: var(--primary); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      padding: 0.65rem 1.25rem; border-radius: 10px; font-weight: 700; font-size: 0.9rem;
+      border: none; cursor: pointer; text-decoration: none; transition: all 0.15s;
+      font-family: inherit;
+    }
+    .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 4px 14px rgba(15,118,110,0.28); }
+    .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); }
+    .btn-outline { background: #fff; color: var(--primary-dark); border: 1.5px solid var(--border); }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-accent { background: var(--accent); color: var(--primary-dark); }
+    .btn-accent:hover { filter: brightness(0.95); }
+
+    /* Hero */
+    .hero { padding: 4rem 0 3.5rem; }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 2.5rem; align-items: center; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      padding: 0.35rem 0.85rem; border-radius: 999px;
+      background: #ECFDF5; border: 1px solid #A7F3D0; color: var(--primary-dark);
+      font-size: 0.78rem; font-weight: 700; margin-bottom: 1.1rem;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; line-height: 1.15;
+      letter-spacing: -0.03em; color: var(--text); margin-bottom: 1rem;
+    }
+    .hero h1 span { color: var(--primary); }
+    .hero p { font-size: 1.05rem; color: var(--muted); margin-bottom: 1.75rem; max-width: 560px; }
+    .hero-cta { display: flex; gap: 0.85rem; flex-wrap: wrap; }
+    .hero-stats {
+      display: flex; gap: 2rem; margin-top: 2.25rem; padding-top: 1.5rem;
+      border-top: 1px solid var(--border); flex-wrap: wrap;
+    }
+    .stat-num { font-size: 1.35rem; font-weight: 800; color: var(--primary-dark); }
+    .stat-lbl { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+
+    /* Video Card */
+    .video-card {
+      background: var(--card); border-radius: 18px; padding: 1rem;
+      border: 1px solid var(--border); box-shadow: 0 20px 45px rgba(19,78,74,0.1);
+    }
+    .video-tabs { display: flex; gap: 0.5rem; margin-bottom: 0.75rem; justify-content: space-between; align-items: center; }
+    .tab-btn {
+      padding: 0.4rem 0.85rem; border-radius: 8px; border: 1px solid var(--border);
+      background: #F9FAFB; color: #4B5563; font-weight: 600; font-size: 0.78rem; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    video {
+      width: 100%; border-radius: 12px; background: #111827; display: block;
+      max-height: 440px; object-fit: contain;
+    }
+
+    /* Sections */
+    .section { padding: 4rem 0; }
+    .section-alt { background: #FFFFFF; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .section-head { text-align: center; max-width: 680px; margin: 0 auto 2.75rem; }
+    .section-head h2 { font-size: 1.9rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 0.6rem; }
+    .section-head p { color: var(--muted); font-size: 0.98rem; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.25rem; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 1.5rem; transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(0,0,0,0.06); }
+    .feat-icon {
+      width: 44px; height: 44px; border-radius: 10px; background: #F0FDF4; color: var(--primary);
+      display: flex; align-items: center; justify-content: center; font-size: 1.35rem; margin-bottom: 1rem;
+    }
+    .card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.4rem; }
+    .card p { font-size: 0.88rem; color: var(--muted); }
+
+    /* Pricing */
+    .price-card { position: relative; display: flex; flex-direction: column; justify-content: space-between; }
+    .price-card.popular { border: 2px solid var(--primary); box-shadow: 0 16px 36px rgba(15,118,110,0.12); }
+    .popular-tag {
+      position: absolute; top: -12px; right: 1.25rem; background: var(--primary); color: #fff;
+      font-size: 0.72rem; font-weight: 700; padding: 0.25rem 0.75rem; border-radius: 999px;
+    }
+    .price-val { font-size: 2rem; font-weight: 800; color: var(--primary-dark); margin: 0.75rem 0 0.25rem; }
+    .price-val span { font-size: 0.85rem; font-weight: 500; color: var(--muted); }
+    .price-list { list-style: none; margin: 1.25rem 0 1.5rem; display: grid; gap: 0.6rem; font-size: 0.87rem; color: #374151; }
+    .price-list li::before { content: "✓ "; color: #16A34A; font-weight: 800; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(17,24,39,0.6); z-index: 60;
+      display: none; align-items: center; justify-content: center; padding: 1rem;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #fff; border-radius: 16px; max-width: 480px; width: 100%;
+      padding: 1.75rem; box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+    }
+    .form-input {
+      width: 100%; padding: 0.65rem 0.85rem; border: 1px solid var(--border); border-radius: 8px;
+      font-family: inherit; font-size: 0.9rem; margin-top: 0.35rem;
+    }
+
+    footer {
+      background: var(--primary-dark); color: rgba(255,255,255,0.85);
+      padding: 2.5rem 0; font-size: 0.85rem;
+    }
+    @media (max-width: 860px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <div class="brand-icon">☕</div>
+        <div>
+          <div class="brand-name">Kedai<span>Pay</span></div>
+          <div style="font-size:0.65rem;font-weight:700;color:var(--muted);letter-spacing:0.05em;text-transform:uppercase;">UMKM Platform</div>
+        </div>
+      </a>
+      <div class="nav-links">
+        <a href="#demo">Video Demo</a>
+        <a href="#fitur">9 Modul Lengkap</a>
+        <a href="#harga">Harga & Lisensi</a>
+      </div>
+      <div style="display:flex;gap:0.6rem;">
+        <a href="#demo" class="btn btn-outline" style="padding:0.5rem 1rem;">▶ Tonton Demo</a>
+        <button onclick="openOrderModal('Business (Rp 249.000/bln)')" class="btn btn-primary" style="padding:0.5rem 1rem;">Beli Akses</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero + Demo Video -->
+  <section class="hero" id="demo">
+    <div class="container hero-grid">
+      <div>
+        <div class="pill">🔒 Lisensi Komersial • Multi-Outlet & RBAC 9 Role</div>
+        <h1>Kelola Bisnis Cafe & UMKM <span>Lebih Cerdas</span> dengan KedaiPay.</h1>
+        <p>
+          Satu sistem terpadu untuk Kasir POS, Pembayaran QRIS, Kitchen Display System (KDS),
+          Delivery & Kurir, Gudang, Purchasing, Accounting & P&amp;L, hingga Monitoring Central Admin.
+        </p>
+        <div class="hero-cta">
+          <button onclick="openOrderModal('Business (Rp 249.000/bln)')" class="btn btn-primary">💳 Berlangganan &amp; Buka Akses</button>
+          <a href="#harga" class="btn btn-outline">Lihat Paket Harga</a>
+        </div>
+        <div class="hero-stats">
+          <div><div class="stat-num">9 Role</div><div class="stat-lbl">RBAC Terisolasi</div></div>
+          <div><div class="stat-num">Multi-Outlet</div><div class="stat-lbl">Konsolidasi Real-Time</div></div>
+          <div><div class="stat-num">QRIS + Cash</div><div class="stat-lbl">Rekonsiliasi Otomatis</div></div>
+        </div>
+      </div>
+
+      <div class="video-card">
+        <div class="video-tabs">
+          <span style="font-size:0.8rem;font-weight:700;color:var(--primary-dark);">🎬 Preview Aplikasi Live</span>
+          <div style="display:flex;gap:0.4rem;">
+            <button id="btn-vid-desktop" class="tab-btn active" onclick="switchVideo('desktop')">Desktop</button>
+            <button id="btn-vid-mobile" class="tab-btn" onclick="switchVideo('mobile')">Mobile</button>
+          </div>
+        </div>
+        <video id="demo-video" controls playsinline preload="metadata" poster="">
+          <source id="demo-source" src="kedaipay-demo.mp4" type="video/mp4" />
+          Browser Anda tidak mendukung pemutar video HTML5.
+        </video>
+        <div style="font-size:0.75rem;color:var(--muted);margin-top:0.6rem;text-align:center;">
+          Video demo alur nyata KedaiPay. Akses akun Admin &amp; POS tersedia setelah aktivasi paket berbayar.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 Modules -->
+  <section class="section section-alt" id="fitur">
+    <div class="container">
+      <div class="section-head">
+        <h2>9 Modul Terintegrasi dalam Satu Platform</h2>
+        <p>Setiap divisi memiliki dashboard khusus dengan hak akses (RBAC) yang ketat dan isolasi data per cabang.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="feat-icon">🧾</div>
+          <h3>Kasir POS &amp; Multi-Order</h3>
+          <p>Dine-In, Takeaway, dan Delivery. Hitung pajak PB1, diskon, QRIS, E-Wallet, Transfer, dan Cash otomatis.</p>
+        </div>
+        <div class="card">
+          <div class="feat-icon">🍳</div>
+          <h3>Unified Kitchen Display (KDS)</h3>
+          <p>Antrean produksi terpadu per outlet lengkap dengan timer masak, prioritas, dan kontrol Supervisor.</p>
+        </div>
+        <div class="card">
+          <div class="feat-icon">🚚</div>
+          <h3>Delivery Admin &amp; Kurir Portal</h3>
+          <p>Alur packing, penugasan kurir, portal mobile kurir, bukti pengiriman, hingga penanganan gagal kirim.</p>
+        </div>
+        <div class="card">
+          <div class="feat-icon">📦</div>
+          <h3>Warehouse &amp; Inventory</h3>
+          <p>Stok masuk/keluar, Goods Receiving dari PO, Stock Opname dengan approval, dan alert stok menipis.</p>
+        </div>
+        <div class="card">
+          <div class="feat-icon">🛒</div>
+          <h3>Purchasing &amp; Procurement</h3>
+          <p>Purchase Request otomatis dari alert gudang, Purchase Order ke supplier, dan approval berjenjang.</p>
+        </div>
+        <div class="card">
+          <div class="feat-icon">💰</div>
+          <h3>Accounting &amp; Financial Control</h3>
+          <p>Rekonsiliasi pembayaran, laporan shift kasir, arus kas, Profit &amp; Loss, dan Audit Trail anti-duplikasi.</p>
+        </div>
+        <div class="card">
+          <div class="feat-icon">🏢</div>
+          <h3>Central Admin Monitoring</h3>
+          <p>Pantau seluruh cabang dalam satu layar: komparasi outlet, laporan konsolidasi, dan manajemen user.</p>
+        </div>
+        <div class="card">
+          <div class="feat-icon">🔐</div>
+          <h3>Keamanan RBAC &amp; Isolasi Outlet</h3>
+          <p>9 role resmi (Central Admin, Kasir, Warehouse, Kitchen, Purchasing, Accounting, Delivery, Kurir).</p>
+        </div>
+        <div class="card">
+          <div class="feat-icon">⚡</div>
+          <h3>Ringan &amp; Siap Pakai</h3>
+          <p>Berjalan cepat dengan SQLite lokal maupun cloud server tanpa biaya infrastruktur yang rumit.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="section" id="harga">
+    <div class="container">
+      <div class="section-head">
+        <h2>Paket Berlangganan &amp; Aktivasi Akses</h2>
+        <p>Pilih paket sesuai skala bisnis Anda. Setelah pembayaran terkonfirmasi, akun Admin &amp; lisensi langsung diaktifkan.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card price-card">
+          <div>
+            <h3>Starter Outlet</h3>
+            <p>Untuk 1 kedai kopi atau UMKM rintisan.</p>
+            <div class="price-val">Rp 99.000 <span>/ bulan</span></div>
+            <ul class="price-list">
+              <li>1 Outlet Aktif</li>
+              <li>Kasir POS + QRIS + Struk Digital</li>
+              <li>Manajemen Menu &amp; Stok Dasar</li>
+              <li>Laporan Penjualan Harian</li>
+            </ul>
+          </div>
+          <button onclick="openOrderModal('Starter (Rp 99.000/bln)')" class="btn btn-outline" style="width:100%;">Pilih Paket Starter</button>
+        </div>
+
+        <div class="card price-card popular">
+          <div class="popular-tag">Paling Populer</div>
+          <div>
+            <h3>Business Growth</h3>
+            <p>Untuk cafe berkembang dengan tim dapur &amp; gudang.</p>
+            <div class="price-val">Rp 249.000 <span>/ bulan</span></div>
+            <ul class="price-list">
+              <li>Hingga 3 Outlet Terhubung</li>
+              <li>Semua Fitur Starter + KDS Dapur</li>
+              <li>Warehouse, Purchasing &amp; Delivery</li>
+              <li>Accounting &amp; Rekonsiliasi Shift</li>
+            </ul>
+          </div>
+          <button onclick="openOrderModal('Business (Rp 249.000/bln)')" class="btn btn-primary" style="width:100%;">Bayar &amp; Aktifkan Sekarang</button>
+        </div>
+
+        <div class="card price-card">
+          <div>
+            <h3>Enterprise Multi-Outlet</h3>
+            <p>Untuk jaringan franchise &amp; brand F&amp;B besar.</p>
+            <div class="price-val">Rp 499.000 <span>/ bulan</span></div>
+            <ul class="price-list">
+              <li>Outlet Unlimited + Central Admin</li>
+              <li>Komparasi &amp; Konsolidasi Keuangan</li>
+              <li>Full Source / Dedicated Deployment</li>
+              <li>Prioritas Support &amp; Onboarding</li>
+            </ul>
+          </div>
+          <button onclick="openOrderModal('Enterprise (Rp 499.000/bln)')" class="btn btn-outline" style="width:100%;">Pilih Paket Enterprise</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Order / Paywall Modal -->
+  <div id="order-modal" class="modal-backdrop" onclick="if(event.target===this) closeOrderModal()">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+        <h3 style="font-size:1.15rem;font-weight:800;color:var(--primary-dark);">💳 Aktivasi Akses KedaiPay</h3>
+        <button onclick="closeOrderModal()" style="background:none;border:none;font-size:1.3rem;cursor:pointer;color:var(--muted);">✕</button>
+      </div>
+      <p style="font-size:0.86rem;color:var(--muted);margin-bottom:1rem;">
+        Untuk menjaga keamanan dan lisensi komersial, akses Admin &amp; aplikasi penuh hanya diberikan setelah pembayaran paket dikonfirmasi.
+      </p>
+      <div style="margin-bottom:0.85rem;">
+        <label style="font-size:0.8rem;font-weight:700;">Paket Dipilih</label>
+        <input id="order-plan" class="form-input" readonly />
+      </div>
+      <div style="margin-bottom:0.85rem;">
+        <label style="font-size:0.8rem;font-weight:700;">Nama Usaha / Cafe</label>
+        <input id="order-cafe" class="form-input" placeholder="Contoh: Kopi Nusantara" />
+      </div>
+      <div style="margin-bottom:1.25rem;">
+        <label style="font-size:0.8rem;font-weight:700;">Email / No. WhatsApp</label>
+        <input id="order-contact" class="form-input" placeholder="08xx-xxxx-xxxx / email@anda.id" />
+      </div>
+      <button onclick="submitOrder()" class="btn btn-primary" style="width:100%;">Lanjutkan Pembayaran via WhatsApp</button>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;align-items:center;">
+      <div>
+        <strong style="color:#fff;">KedaiPay UMKM Platform</strong> — Solusi Kasir POS &amp; Operasional Multi-Outlet Indonesia.
+      </div>
+      <div style="opacity:0.8;">© 2026 KedaiPay. Hak Cipta Dilindungi.</div>
+    </div>
+  </footer>
+
+  <script>
+    function switchVideo(mode) {
+      const video = document.getElementById('demo-video');
+      const source = document.getElementById('demo-source');
+      const btnD = document.getElementById('btn-vid-desktop');
+      const btnM = document.getElementById('btn-vid-mobile');
+      if (mode === 'mobile') {
+        source.src = 'kedaipay-demo-vertical.mp4';
+        btnM.classList.add('active');
+        btnD.classList.remove('active');
+      } else {
+        source.src = 'kedaipay-demo.mp4';
+        btnD.classList.add('active');
+        btnM.classList.remove('active');
+      }
+      video.load();
+    }
+
+    function openOrderModal(plan) {
+      document.getElementById('order-plan').value = plan;
+      document.getElementById('order-modal').classList.add('open');
+    }
+
+    function closeOrderModal() {
+      document.getElementById('order-modal').classList.remove('open');
+    }
+
+    function submitOrder() {
+      const plan = document.getElementById('order-plan').value;
+      const cafe = document.getElementById('order-cafe').value.trim() || 'UMKM';
+      const contact = document.getElementById('order-contact').value.trim() || '-';
+      const text = encodeURIComponent(
+        `Halo Tim KedaiPay, saya ingin berlangganan dan aktivasi akses:\n` +
+        `• Paket: ${plan}\n` +
+        `• Nama Usaha: ${cafe}\n` +
+        `• Kontak: ${contact}`
+      );
+      window.open(`https://wa.me/?text=${text}`, '_blank');
+      closeOrderModal();
+    }
+  </script>
+</body>
+</html>
