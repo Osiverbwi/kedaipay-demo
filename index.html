@@ -362,7 +362,11 @@
         <label style="font-size:0.8rem;font-weight:700;">Email / No. WhatsApp</label>
         <input id="order-contact" class="form-input" placeholder="08xx-xxxx-xxxx / email@anda.id" />
       </div>
-      <button onclick="submitOrder()" class="btn btn-primary" style="width:100%;">Lanjutkan Pembayaran via WhatsApp</button>
+      <button onclick="submitOrder()" class="btn btn-primary" style="width:100%;">✉️ Kirim Permintaan Aktivasi ke Email</button>
+      <div style="text-align:center;margin-top:0.75rem;font-size:0.78rem;color:var(--muted);">
+        Atau kirim langsung ke <strong>osiverbwi@gmail.com</strong> •
+        <a href="#" onclick="openGmailWeb(event)" style="color:var(--primary);font-weight:700;text-decoration:none;">Buka di Gmail Web</a>
+      </div>
     </div>
   </div>
 
@@ -402,17 +406,34 @@
       document.getElementById('order-modal').classList.remove('open');
     }
 
-    function submitOrder() {
+    function buildOrderEmailParams() {
       const plan = document.getElementById('order-plan').value;
       const cafe = document.getElementById('order-cafe').value.trim() || 'UMKM';
       const contact = document.getElementById('order-contact').value.trim() || '-';
-      const text = encodeURIComponent(
-        `Halo Tim KedaiPay, saya ingin berlangganan dan aktivasi akses:\n` +
-        `• Paket: ${plan}\n` +
-        `• Nama Usaha: ${cafe}\n` +
-        `• Kontak: ${contact}`
-      );
-      window.open(`https://wa.me/?text=${text}`, '_blank');
+      const subject = `Aktivasi KedaiPay - ${plan} (${cafe})`;
+      const body =
+        `Halo Tim KedaiPay,\n\n` +
+        `Saya ingin berlangganan dan mengaktifkan akses aplikasi KedaiPay:\n` +
+        `- Paket: ${plan}\n` +
+        `- Nama Usaha / Cafe: ${cafe}\n` +
+        `- Kontak (WhatsApp / Email): ${contact}\n\n` +
+        `Mohon info detail pembayarannya. Terima kasih.`;
+      return {
+        subject: encodeURIComponent(subject),
+        body: encodeURIComponent(body)
+      };
+    }
+
+    function submitOrder() {
+      const { subject, body } = buildOrderEmailParams();
+      window.location.href = `mailto:osiverbwi@gmail.com?subject=${subject}&body=${body}`;
+      closeOrderModal();
+    }
+
+    function openGmailWeb(e) {
+      e.preventDefault();
+      const { subject, body } = buildOrderEmailParams();
+      window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=osiverbwi@gmail.com&su=${subject}&body=${body}`, '_blank');
       closeOrderModal();
     }
   </script>
